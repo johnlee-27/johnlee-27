@@ -6,7 +6,8 @@ USER, ART = 'johnlee-27', ROOT.parent / 'art'
 HOWTO = '<!-- how to add a project -->'
 G = f'https://github.com/{USER}/'
 FIXED = [
-    (hero, None), (signal, None), (rust, None),
+    (hero, None), (signal, None),
+    (rust, 'https://rust-in-peace.vercel.app', G + 'Rust-in-Peace', 'orange'),
     (nitelite, 'https://nitelite-lamp.vercel.app', G + 'Nite-Lite', 'yellow'),
     (tinkreel, 'https://tinkreel.netlify.app', G + 'Tinkreel', 'mint'),
     (venova, 'https://venova-kappa.vercel.app', G + 'StartupBuddy', 'yellow'),

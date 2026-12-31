@@ -68,7 +68,7 @@ def rust(theme, phone=False):
     W, H = (400, 474) if phone else (880, 470); s = Strip('rust', W, H, theme, phone); N, T = 44, 9; base, tall = (428, 150) if phone else (440, 150); pit = 8
     tz = fit('Rust In Peace', W - (24 if phone else 40), 120); s.text(12 if phone else 17, tz * .86 + 16, 'Rust In Peace', tz, 'display', 'orange'); y = tz * .86 + (46 if phone else 56)
     s.para(14 if phone else 21, y, 'Rust soaks up blue light and throws back red. A TCS34725 colour sensor reads both, checks them against white paper, and divides: red over blue. That one number says how far the rust has gone.' if not phone else 'Rust soaks up blue light and throws back red. A colour sensor reads both and divides: red over blue. That number says how far the rust has gone.', 16.5 if phone else 18.5, 372 if phone else 500)
-    if not phone: s.para(21, y + 116, 'Arduino Uno and a 16×2 LCD. A prototype, made with my chemistry team.', 15.5, 560, fill='soft')
+    if not phone: s.para(21, y + 116, 'Runs on an Arduino Uno with a 16×2 LCD. Made with my chemistry team.', 15.5, 560, fill='soft')
     lam = lambda x: 400 + 300 * x / W; clean = lambda l: .56 + .0001 * (l - 550); rusty = lambda l: .07 + .36 * sig((l - 585) / 20)
     hue = lambda l: ['#7a4dff', '#4b6bff', '#2f9bff', '#17c6e8', '#1fd38a', '#74d93b', '#c9d92b', '#ffc81f', '#ff9a1f', '#ff6a2a', '#ff4530', '#f0303a'][min(11, int((l - 400) / 25))]; groups = {}
     for x in range(pit // 2, W, pit): groups.setdefault(hue(lam(x)), []).append(x)
@@ -82,7 +82,7 @@ def rust(theme, phone=False):
     s.fonts |= {'display', 'bold'}; s.frames(fr, T, 'rs')
     if phone: s.text(14, ry, 'Rust Index', 17, 'bold').text(14, ry + 21, 'red ÷ blue', 15, 'text', 'soft')
     s.text(14 if phone else 21, base + (22 if phone else 21), '400 nm', 13.5 if phone else 14.5, 'text', 'soft').text(W / 2, base + (22 if phone else 21), 'expected curve' if phone else 'light coming back off the metal (expected curve)', 13.5 if phone else 14.5, 'text', 'soft', 'middle').text(W - (12 if phone else 18), base + (22 if phone else 21), '700 nm', 13.5 if phone else 14.5, 'text', 'soft', 'end')
-    return s, 'Rust In Peace. Rust soaks up blue light and reflects red. A TCS34725 colour sensor and an Arduino Uno compare the two against white paper: red divided by blue is the Rust Index, below 1.25 is low, above 1.70 is high. Prototype.'
+    return s, 'Rust In Peace. Rust soaks up blue light and reflects red. A TCS34725 colour sensor and an Arduino Uno compare the two against white paper: red divided by blue is the Rust Index, below 1.25 is low, above 1.70 is high.'
 
 
 def nitelite(theme, phone=False):
