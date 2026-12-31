@@ -144,14 +144,45 @@ def sentence(t, most):
     return out or short(t, most).rstrip('.') + '.'
 
 
+APPS = [('Scripting', 'yellow', '.ooooo. ooooooo oxxoxxo oxxoxxo ooxooxo oxooxoo .ooooo.'), ('ImageGen', 'blue', '.ooooo. ooooxxo ooooxxo ooxoooo oxxxoxo oxxxxxo .ooooo.'), ('Cue', 'red', '.ooooo. ooxxxoo oxoooxo oxoxoxo oxoooxo ooxxxoo .ooooo.'),
+        ('VideoClip', 'pink', '.ooooo. ooxoooo ooxxooo ooxxxoo ooxxooo ooxoooo .ooooo.'), ('Muse', 'mint', '.ooooo. ooooooo ooxxxoo oxxoxxo ooxxxoo ooooooo .ooooo.'), ('Trends', 'green', '.ooooo. oooxxxo ooooxxo ooxxoxo oxxoooo oxooooo .ooooo.'),
+        ('C-Pilot', 'blue', '.ooooo. ooooxxo oooxxxo oxxxxoo oooxxoo oooxooo .ooooo.'), ('Library', 'mint', '.ooooo. ooxxxxo ooxooxo oxxxxxo oxxxxoo oxxxxoo .ooooo.'), ('Look', 'orange', '.ooooo. ooxxxoo ooxxxoo oxxoxxo oxxoxxo ooooooo .ooooo.'),
+        ('Settings', 'soft', '.ooooo. ooooxoo oxxxxxo ooooooo oxxxxxo ooxoooo .ooooo.')]
+HOURS = [(8 + 2 / 3, 5), (10.5, 0), (13 + 1 / 6, 1), (17 + 2 / 3, 2), (20 + 1 / 6, 3), (21.5, 4)]
+
 def influx(theme, phone=False):
-    W, H = (400, 268) if phone else (880, 210); s = Strip('influx', W, H, theme, phone); r = random.Random(3); tz = 66 if phone else 92; s.text(12 if phone else 17, tz * .8 + 6, 'INFLUX', tz, 'display', 'blue')
-    s.para(14 if phone else 21, tz * .8 + (38 if phone else 48), 'An AI studio for people who make videos: scripts, images, short clips and trends. Built with team RADIENCE at a hackathon.', 16.5 if phone else 19, 372 if phone else 400)
-    x0, base, st, m = (16, 250, 13, 7) if phone else (470, 176, 14, 11); s.style('@keyframes eq{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}.eq{transform-origin:0 ' + str(base) + 'px;animation:eq 1.6s ease-in-out infinite}')
-    for i in range(int((W - x0 - 10) / st) + 1):
-        x = x0 + i * st; h = m * (.35 + .65 * abs(math.sin(i * .42) * math.cos(i * .17 + .6))) * st; k = ('blue', 'mint', 'pink', 'yellow')[(i // 7) % 4]
-        s.add(f'<path class="eq" style="animation-duration:{1.1 + r.random() * 1.5:.2f}s;animation-delay:{-r.random() * 3:.2f}s" d="M{x} {base}V{n(base - (h * .8 if phone else h))}" stroke="{s.col(k)}" stroke-width="{7 if phone else 8}" stroke-dasharray="0 {st - 2}"/>')
-    return s, 'INFLUX. An AI studio for creators, built with team RADIENCE at a hackathon.'
+    """A day on the iPad. The sun crosses, the clock runs, and each app lifts at the hour the site gives it."""
+    W, H = (400, 474) if phone else (880, 404); s = Strip('influx', W, H, theme, phone); N, T, DAY = 48, 16, (6.5, 23.5); w, h = (376, 263) if phone else (458, 320); x0, y0 = (12, 196) if phone else (14, 42); u = w / 458; st = 10.4 * u; c = s.col
+    at = lambda f: DAY[0] + (DAY[1] - DAY[0]) * f / N; hz = y0 + h * .60; pad = 20 * u; r = random.Random(9); white = '#ffffff' if s.dark else '#7f8ba1'
+    ring = lambda d, q: f'M{n(x0 + d + q)} {n(y0 + d)}H{n(x0 + w - d - q)}A{n(q)} {n(q)} 0 0 1 {n(x0 + w - d)} {n(y0 + d + q)}V{n(y0 + h - d - q)}A{n(q)} {n(q)} 0 0 1 {n(x0 + w - d - q)} {n(y0 + h - d)}H{n(x0 + d + q)}A{n(q)} {n(q)} 0 0 1 {n(x0 + d)} {n(y0 + h - d - q)}V{n(y0 + d + q)}A{n(q)} {n(q)} 0 0 1 {n(x0 + d + q)} {n(y0 + d)}'
+    for d, q, z in ((3, 26, 6.6), (10.5, 19, 5.2)): s.add(f'<path d="{ring(d * u, q * u)}" stroke="{white}" stroke-width="{n(z * u)}" stroke-dasharray="0 {n(7.7 * u)}"/>')
+    sky = [(x0 + pad + i * st, y0 + pad + j * st) for j in range(int((h - 2 * pad) / st) + 1) for i in range(int((w - 2 * pad) / st) + 1)]; sky = [(x, y) for x, y in sky if y < hz]; away = lambda x, y: math.hypot(max(0, x - x0 - 158 * u), max(0, y - y0 - 92 * u)) / u; sky = [p for p in sky if away(*p) > 10]; star = {p for p in sky if r.random() < .06}; s.dots(sky, 'dim', 1.1 * u); fr = []
+    for f in range(N):
+        t = at(f); a = (t - 6) / 12.4; day = max(0, min(1, (t - 6) / 2.4, (18.9 - t) / 1.6)); sx, sy = x0 + w * (.36 + .50 * a), hz + 14 * u - (hz - y0 - 40 * u) * math.sin(math.pi * min(1.12, a)); G = {}
+        for x, y in sky:
+            d = math.hypot(x - sx, y - sy) / (w * .5); low = max(0, 1 - (hz - y) / (h * .5)); up = 1 if t < 19.3 else 0; v = up * max(0, 1 - d) ** 1.5 * 1.25 + day * .30 + up * (1 - day) * low * .34; k = min(4, int(v * 5))
+            if d < .125 and up: k, tone = 4, 'yellow'
+            elif day < .8 and up: tone = 'orange' if d < .52 else 'pink'
+            else: tone = 'yellow' if d < .22 and up else 'blue'
+            if t >= 19.3: k, tone = (2, 'ink') if (x, y) in star and r.random() < .8 else (0, '')
+            k = min(k, int(away(x, y) / 9))
+            if k: G.setdefault((tone, k), []).append((x, y))
+        m = round(t * 6) * 10; q = ''.join(f'<path d="{"".join(f"M{x:.0f} {y:.0f}h0" for x, y in p)}" stroke="{c(tone)}" stroke-width="{n((1.6 + 1.75 * k) * u)}"/>' for (tone, k), p in G.items()); now = [APPS[i][0] for b, i in HOURS if t >= b - .3]
+        fr.append(q + f'<text class="d" x="{n(x0 + 26 * u)}" y="{n(y0 + 62 * u)}" font-size="{n(42 * u)}" letter-spacing="{n(-1.8 * u)}" fill="{c("ink")}">{m // 60 % 24}:{m % 60:02d}</text>' + f'<text class="b" x="{n(x0 + 29 * u)}" y="{n(y0 + 86 * u)}" font-size="{n(max(15, 18 * u))}" fill="{c("soft")}">{now[-1] if now else "Good morning"}</text>')
+    s.fonts |= {'display', 'bold'}; s.frames(fr, T, 'day'); g = 5 * u; step = (w - 2 * pad - 6 * g - 8 * u) / 9; spots = [(x0 + pad + 4 * u + i * step, hz + (36 + 17 * math.sin(i * .78 + .5 + math.pi)) * u) for i in range(10)]; ground = []
+    for j, y in enumerate(frange(hz + 6 * u, y0 + h - pad + 2, st * .86)):
+        for i in range(int((w - 2 * pad) / st) + 1):
+            x = x0 + pad + i * st; Y = y + 5 * u * math.sin(i * .19 + j * .5)
+            if Y < y0 + h - pad + 2 and not any(a - 9 * u < x < a + 6 * g + 9 * u and b - 27 * u < Y < b + 6 * g + 10 * u for a, b in spots): ground.append((x, Y))
+    s.dots(ground, 'soft', 1.1 * u, extra='opacity=".6"'); pc = lambda t: 100 * (t - DAY[0]) / (DAY[1] - DAY[0]); ends = [b for b, _ in HOURS[1:]] + [23.1]
+    for i, ((X, Y), (name, k, bits)) in enumerate(zip(spots, APPS)):
+        slot = next(((b, e) for (b, j), e in zip(HOURS, ends) if j == i), None); tile = [(X + (z % 7) * g, Y + z // 7 * g) for z, b in enumerate(bits.replace(' ', '')) if b == 'x']
+        if slot: b, e = pc(slot[0] - .12), pc(slot[1] - .12); s.style(f'@keyframes up{i}{{0%,{b - 1.6:.1f}%,{e + 1.6:.1f}%,100%{{transform:none;opacity:.78}}{b + .8:.1f}%,{e - .8:.1f}%{{transform:translateY({n(-17 * u)}px);opacity:1}}}}.up{i}{{animation:up{i} {T}s ease-in-out infinite}}')
+        s.add(f'<g class="up{i}">' if slot else '<g opacity=".78">').add(f'<rect x="{n(X - 3 * u)}" y="{n(Y - 3 * u)}" width="{n(36 * u)}" height="{n(36 * u)}" rx="{n(9.5 * u)}" fill="{c(k)}"/>').dots(tile, '#0f1218' if k in ('yellow', 'mint', 'green') else '#ffffff', 2.4 * u).add('</g>')
+    a, b = 'A whole day of content on one iPad. Ten apps take a post from the first idea to the finished cut, for Instagram, LinkedIn and YouTube.', 'Show it your channel and the iPad dresses to match. Started at a hackathon with team RADIENCE.'
+    if phone: tz = fit('INFLUX', 376, 110); s.text(12, tz * .8 + 8, 'INFLUX', tz, 'display', 'blue'); s.para(14, tz * .8 + 40, a, 16.5, 372)
+    else: x = 500; tz = fit('INFLUX', W - x - 12, 120); s.text(x - 3, 126, 'INFLUX', tz, 'display', 'blue'); y = s.para(x, 170, a, 19, 368); s.para(x, y + 14, b, 16.5, 360)
+    return s, 'INFLUX. A whole day of content on one iPad: ten apps that take a post from the first idea to the finished cut, for Instagram, LinkedIn and YouTube.'
 
 
 def linkrow(kind, colour):

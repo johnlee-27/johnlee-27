@@ -12,7 +12,7 @@ FIXED = [
     (tinkreel, 'https://tinkreel.netlify.app', G + 'Tinkreel', 'mint'),
     (venova, 'https://venova-kappa.vercel.app', G + 'StartupBuddy', 'yellow'),
     (visualiser, 'https://johnlee-27.github.io/EM-1-Mini-Project/', G + 'EM-1-Mini-Project', 'pink'),
-    (influx, G + 'Bnb26_RADIENCE_maharashtra_round')]
+    (influx, 'https://influx-studio.netlify.app', G + 'Influx', 'blue')]
 LAST = [(chip, None), (activity, None), (city, f'https://github.com/{USER}?tab=repositories')]
 
 def fetch():
